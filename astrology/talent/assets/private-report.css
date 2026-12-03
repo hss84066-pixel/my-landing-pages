@@ -22,3 +22,21 @@ html { scroll-behavior: smooth; }
 }
 .chapter-portrait { width: min(100%, 340px); height: auto; margin-inline: auto; }
 
+
+.report-text-highlight {
+  color: #482c20;
+  background: #f2dfb3;
+  font-weight: 700;
+  padding-inline: .12em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.report-job-highlight {
+  color: var(--accent-deep);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #bf9471;
+  text-underline-offset: .24em;
+  text-decoration-thickness: 2px;
+}

@@ -5,6 +5,25 @@ const reportChapters = [
   { id: 'next-move', title: '如果想多試一步', matches: /^完整版加頁|^想轉職、斜槓或創業|^怎麼判斷|^如果你正在|^12 月底/, palette: ['#e9dfce', '#625044', '#a6855d'] }
 ];
 
+function highlightReportText(paragraph, content, label, index) {
+  const sentences = content.match(/[^。！？]+[。！？]?/g) || [];
+  const first = sentences[0]?.trim();
+  const action = sentences.find(sentence =>
+    /比如你可以|可以先試著|可以先從|適合把|可以往|可以看|談價格時|可以留意這個訊號|第一步|面試時把|試完記下/.test(sentence)
+  )?.trim();
+  const jobs = /^2027 年優先/.test(label);
+  const selected = jobs ? first : action || (index === 0 ? first : '');
+  if (!selected || (!jobs && selected.length > 78)) {
+    paragraph.textContent = content;
+    return;
+  }
+
+  const start = content.indexOf(selected);
+  const emphasis = document.createElement(jobs ? 'strong' : 'mark');
+  emphasis.className = jobs ? 'report-job-highlight' : 'report-text-highlight';
+  emphasis.textContent = selected;
+  paragraph.append(content.slice(0, start), emphasis, content.slice(start + selected.length));
+}
 function appendReportEntry(chapter, { label, text, basis, url }) {
   const section = document.createElement('section');
   section.className = 'report-entry';
@@ -18,9 +37,9 @@ function appendReportEntry(chapter, { label, text, basis, url }) {
     const heading = document.createElement('h3');
     heading.textContent = label.replace(/^(你的賺錢天賦優勢|完整版加頁)｜/, '');
     section.append(heading);
-    for (const content of (text || '').split('\n\n').filter(Boolean)) {
+    for (const [index, content] of (text || '').split('\n\n').filter(Boolean).entries()) {
       const paragraph = document.createElement('p');
-      paragraph.textContent = content;
+      highlightReportText(paragraph, content, label, index);
       section.append(paragraph);
     }
     if (basis) {
@@ -213,5 +232,6 @@ async function openPersonalReport() {
 }
 
 openPersonalReport();
+
 
 
