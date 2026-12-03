@@ -75,7 +75,7 @@ function renderReport(placements, chart) {
   wheel.innerHTML = BlueprintCharts.natal({ ...chart, activeHouses: report.map(entry => entry.house) });
   document.querySelector('#wheel-caption').textContent =
     '淺橄欖色是有星的地方：第 ' + report.map(entry => entry.house).join('、') + ' 宮';
-  setShareCard(wheel.querySelector('svg'), moneyTalent[0].label, work[0].text);
+  setShareCard(wheel.querySelector('svg'), chart, moneyTalent[0].label, work[0].text, report.map(entry => entry.house));
   fillSection(document.querySelector('#work'), work);
   fillSection(document.querySelector('#money-talent'), moneyTalent);
   fillSection(document.querySelector('#wealth'), wealth.map(entry => ({ ...entry, text: entry.text.split('\n\n')[0] })));
@@ -144,5 +144,6 @@ async function sendLead() {
 }
 
 retryMail.addEventListener('click', sendLead);
+
 
 

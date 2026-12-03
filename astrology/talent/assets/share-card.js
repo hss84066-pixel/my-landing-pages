@@ -1,8 +1,23 @@
 const cardStatus = document.querySelector('#share-status');
 let cardSource;
+const cardSigns = ['牡羊', '金牛', '雙子', '巨蟹', '獅子', '處女', '天秤', '天蠍', '射手', '摩羯', '水瓶', '雙魚'];
+const cardNames = ['風格創作家', '技能實作家', '白話翻譯家', '安心空間家', '靈感遊戲家', '細節職人', '一對一引路人', '資源連結家', '知識採集家', '專案推進家', '同好召集人', '感受故事家'];
 
-function setShareCard(chart, talent, jobs) {
-  cardSource = { svg: new XMLSerializer().serializeToString(chart), talent, jobs };
+function cardSign(longitude) {
+  return cardSigns[Math.floor(Blueprint.norm(longitude) / 30)] + '座';
+}
+
+function setShareCard(svg, chart, talent, jobs, houses) {
+  cardSource = {
+    svg: new XMLSerializer().serializeToString(svg),
+    label: cardNames[chart.pos.venus.house - 1],
+    venus: cardSign(chart.pos.venus.lon),
+    signs: [cardSign(chart.pos.sun.lon), cardSign(chart.pos.moon.lon), cardSign(chart.houses.asc)],
+    talent,
+    jobs,
+    houses: houses.join('、')
+  };
+  document.querySelector('#card-name').textContent = '你的天賦名片｜' + cardSource.label;
   cardStatus.textContent = '';
 }
 
@@ -21,7 +36,7 @@ function wrappedCardText(context, content, x, y, width, lineHeight) {
 }
 
 async function makeShareCard() {
-  const { svg, talent, jobs } = cardSource;
+  const { svg, label, venus, signs, talent, jobs, houses } = cardSource;
   const source = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
   try {
     const image = new Image();
@@ -46,19 +61,32 @@ async function makeShareCard() {
     context.fillText('命運編輯部｜2027 天賦與財富快測', 540, 118);
     context.fillStyle = '#332923';
     context.font = '700 66px ' + font;
-    context.fillText('我的天賦星盤卡', 540, 213);
-    context.drawImage(image, 204, 243, 672, 672);
-    context.fillStyle = '#853d32';
-    context.font = '600 29px ' + font;
-    context.fillText('我可以多用的一項本事', 540, 942);
-    context.fillStyle = '#332923';
-    context.font = '700 44px ' + font;
-    const nextLine = wrappedCardText(context, talent, 540, 1007, 900, 58);
-    context.font = '400 31px ' + font;
-    wrappedCardText(context, '可以探索的工作：' + jobs, 540, nextLine + 18, 855, 43);
+    context.fillText(label, 540, 205);
     context.fillStyle = '#625044';
-    context.font = '500 24px ' + font;
-    context.fillText('你呢？也來分享你的天賦星盤卡。', 540, 1248);
+    context.font = '500 27px ' + font;
+    context.fillText('金星在' + venus + '｜我的天賦星盤卡', 540, 254);
+    context.drawImage(image, 255, 269, 570, 570);
+    const pointLabels = ['太陽', '月亮', '上升'];
+    context.font = '600 21px ' + font;
+    for (let index = 0; index < signs.length; index++) {
+      const x = 180 + index * 250;
+      context.fillStyle = '#efe3d2';
+      context.fillRect(x, 848, 220, 52);
+      context.fillStyle = '#625044';
+      context.fillText(pointLabels[index] + ' ' + signs[index], x + 110, 882);
+    }
+    context.fillStyle = '#853d32';
+    context.font = '600 27px ' + font;
+    context.fillText('我可以多用的一項本事', 540, 957);
+    context.fillStyle = '#332923';
+    context.font = '700 42px ' + font;
+    const nextLine = wrappedCardText(context, talent, 540, 1014, 900, 53);
+    context.font = '400 29px ' + font;
+    const afterJobs = wrappedCardText(context, '可以探索的工作：' + jobs.replace(/。$/, ''), 540, nextLine + 9, 850, 40);
+    context.fillStyle = '#625044';
+    context.font = '500 22px ' + font;
+    context.fillText('有星的宮位｜' + houses, 540, Math.max(afterJobs + 12, 1215));
+    context.fillText('2027 天賦與財富快測 · 命運編輯部', 540, 1282);
     return await new Promise((resolve, reject) => {
       canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG encoding failed')), 'image/png');
     });
@@ -93,3 +121,4 @@ document.querySelector('#save-card').addEventListener('click', async () => {
     cardStatus.textContent = '暫時無法產生星盤卡，請再試一次。';
   }
 });
+
