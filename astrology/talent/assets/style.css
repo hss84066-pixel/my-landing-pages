@@ -122,3 +122,5 @@ figcaption { padding: 0 8px 8px; text-align: center; }
 .share-card .form-actions { gap: 8px; }
 .share-card .button.quiet { background: transparent; color: var(--accent); }
 #share-status:empty { display: none; }
+
+#retry-mail[hidden] { display: none; }
