@@ -2,7 +2,7 @@ const reportChapters = [
   { id: 'money-talent', title: '你可以靠什麼本事賺錢？', matches: /^你的賺錢天賦/, palette: ['#ead9bc', '#853d32', '#a27845'] },
   { id: 'career-path', title: '想換工作，可以往哪裡看？', matches: /^2027 年優先|^想轉職|^事業總結/, palette: ['#e8e8d9', '#4a5340', '#99946a'] },
   { id: 'year-outlook', title: '2027 的收入，怎麼多一條路？', matches: /^(上半年|下半年|7 月)/, palette: ['#f1dfd6', '#803f37', '#b58370'] },
-  { id: 'next-move', title: '如果想多試一步', matches: /^完整版加頁|^怎麼判斷|^如果你正在|^12 月底/, palette: ['#e9dfce', '#625044', '#a6855d'] }
+  { id: 'next-move', title: '如果想多試一步', matches: /^完整版加頁|^想轉職、斜槓或創業|^怎麼判斷|^如果你正在|^12 月底/, palette: ['#e9dfce', '#625044', '#a6855d'] }
 ];
 
 function appendReportEntry(chapter, { label, text, basis, url }) {
@@ -16,7 +16,7 @@ function appendReportEntry(chapter, { label, text, basis, url }) {
     section.append(link);
   } else {
     const heading = document.createElement('h3');
-    heading.textContent = label.replace(/^你的賺錢天賦優勢｜/, '');
+    heading.textContent = label.replace(/^(你的賺錢天賦優勢|完整版加頁)｜/, '');
     section.append(heading);
     for (const content of (text || '').split('\n\n').filter(Boolean)) {
       const paragraph = document.createElement('p');
@@ -43,8 +43,8 @@ function chapterArt(chapter) {
     portrait.className = 'chapter-art chapter-portrait';
     portrait.src = 'assets/teacher.webp';
     portrait.alt = '命運編輯部的占星老師';
-    portrait.width = 720;
-    portrait.height = 360;
+    portrait.width = 800;
+    portrait.height = 1200;
     portrait.loading = 'lazy';
     return portrait;
   }
@@ -213,4 +213,5 @@ async function openPersonalReport() {
 }
 
 openPersonalReport();
+
 

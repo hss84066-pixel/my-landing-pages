@@ -20,4 +20,5 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .chapter-in-view .chapter-art { animation: none; }
 }
-.chapter-portrait { aspect-ratio: 2 / 1; object-fit: cover; object-position: center 36%; }
+.chapter-portrait { width: min(100%, 340px); height: auto; margin-inline: auto; }
+

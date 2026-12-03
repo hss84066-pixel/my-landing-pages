@@ -180,7 +180,7 @@ function reportSections(report, chart) {
     };
   });
   const emailExtra = {
-    label: '完整版加頁｜想轉職、斜槓或創業，你可以怎麼開始？',
+    label: '想轉職、斜槓或創業，你可以怎麼開始？',
     text: [
       '你可以先從自己的金星天賦「' + moneyTitle + '」想一個小題目。比如' + onlineExample[1] + '，先做一次給真的用得到的人。有人回頭再問，或願意介紹別人來，才有更多線索知道這件事有沒有需求。',
       '如果想轉職，可以把這次做過的事放進作品集，對照「' + career.jobs + '」有哪些工作真的用得到。想斜槓，可以先做一次小案或小班，確認自己喜歡，也留得出時間。想創業，再多問一句：對方願不願意付費、希望拿到什麼？有答案以後，再想要做實體、線上，或兩種都用。'
@@ -209,6 +209,7 @@ function buildReportEmail({ work, moneyTalent, houseEvidence, wealth, emailExtra
   emailContent.push(webinarInvitation, { label: '前往 Skool 教室', url: skoolUrl });
   return { subject, emailContent };
 }
+
 
 
 
