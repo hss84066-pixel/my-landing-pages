@@ -104,6 +104,8 @@ function renderReport(placements, sample, chart, lead) {
   document.querySelector('#mail-subject').textContent = subject;
   const registrationLink = document.querySelector('#registration-link');
   registrationLink.href = skoolUrl;
+  document.querySelector('#webinar-title').textContent = webinarInvitation.label;
+  document.querySelector('#webinar-description').textContent = webinarInvitation.text;
   fillSection(document.querySelector('#mail-body'), emailContent);
   currentReport = sample ? null : lead;
   delivery.hidden = false;
@@ -161,6 +163,7 @@ emailForm.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
 
 
 
