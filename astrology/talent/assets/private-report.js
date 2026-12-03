@@ -5,6 +5,17 @@ const reportChapters = [
   { id: 'next-move', title: '如果想多試一步', matches: /^完整版加頁|^想轉職、斜槓或創業|^怎麼判斷|^如果你正在|^12 月底/, palette: ['#e9dfce', '#625044', '#a6855d'] }
 ];
 
+const reportOpeningLines = [
+  [/^你的賺錢天賦/, '如果身邊的人總找你幫同一種忙，那件你做得順手的事，有沒有可能也有人願意付費？'],
+  [/^2027 年優先/, '職缺太多時，可以先縮小範圍。下面這幾個職稱，值得你先打開看看。'],
+  [/^想轉職，可以/, '換一份工作，手上有哪些經驗能一起帶過去？先從你已經做過的事找線索。'],
+  [/^事業總結/, '想想上一次有人說「這件事交給你，我比較放心」。他看見的，可能就是你下一份工作想多用的本事。'],
+  [/^上半年|^7 月 26 日前/, '如果有人第一次認識你，他要看見什麼，才知道有一件事可以請你幫忙？'],
+  [/^下半年|^7 月 26 日起/, '假設明天有人想付錢請你幫忙，你能一句話說清楚他會拿到什麼嗎？'],
+  [/^完整版加頁|^想轉職、斜槓或創業/, '如果只花一點時間試一個方向，哪種做法最能讓你知道自己喜不喜歡？'],
+  [/^怎麼判斷/, '有些工作聽起來很適合，做過一次才知道感覺如何。你可以用下面三個問題看結果。'],
+  [/^如果你正在|^12 月底/, '如果兩條路都想試，可以帶著同一個問題來：我已經會的東西，在哪條路上最用得上？']
+];
 function highlightReportText(paragraph, content, label, index) {
   const sentences = content.match(/[^。！？]+[。！？]?/g) || [];
   const first = sentences[0]?.trim();
@@ -37,6 +48,13 @@ function appendReportEntry(chapter, { label, text, basis, url }) {
     const heading = document.createElement('h3');
     heading.textContent = label.replace(/^(你的賺錢天賦優勢|完整版加頁)｜/, '');
     section.append(heading);
+    const opening = reportOpeningLines.find(([pattern]) => pattern.test(label))?.[1];
+    if (opening) {
+      const hook = document.createElement('p');
+      hook.className = 'report-hook';
+      hook.textContent = opening;
+      section.append(hook);
+    }
     for (const [index, content] of (text || '').split('\n\n').filter(Boolean).entries()) {
       const paragraph = document.createElement('p');
       highlightReportText(paragraph, content, label, index);
@@ -224,6 +242,9 @@ async function openPersonalReport() {
     const response = await fetch(endpoint, { cache: 'no-store', referrerPolicy: 'no-referrer' });
     const report = await response.json();
     if (!response.ok || !report.ok || !Array.isArray(report.entries)) throw new Error('missing report');
+    const intro = document.querySelector('#report-opening');
+    intro.textContent = '工作做了這麼久，有沒有哪件別人覺得難的事，你反而做得順？先帶著這個問題看報告。你可能會在下面找到一項值得拿去談工作、試副業，或做成收入的本事。';
+    intro.hidden = false;
     renderPersonalReport(report.entries);
     status.hidden = true;
   } catch {
@@ -232,6 +253,7 @@ async function openPersonalReport() {
 }
 
 openPersonalReport();
+
 
 
 

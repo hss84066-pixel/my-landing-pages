@@ -40,3 +40,11 @@ html { scroll-behavior: smooth; }
   text-underline-offset: .24em;
   text-decoration-thickness: 2px;
 }
+
+.report-opening, .report-entry .report-hook {
+  border-inline-start: 3px solid #aa7458;
+  padding: 7px 0 7px 13px;
+  color: #5b392a;
+  font-weight: 650;
+}
+.report-opening { margin-block: 14px; max-width: 40em; }
