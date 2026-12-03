@@ -1,0 +1,1 @@
+window.TALENT_DELIVERY_URL = "";

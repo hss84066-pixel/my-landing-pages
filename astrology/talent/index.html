@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 天賦與財富快測</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="vendor/astronomy.browser.min.js"></script>
+<script defer src="assets/astro.js"></script>
+<script defer src="assets/cities.js"></script>
+<script defer src="assets/charts.js"></script>
+<script defer src="assets/report-content.js"></script>
+<script defer src="assets/delivery-config.js"></script>
+<script defer src="assets/talent.js"></script>
+<body>
+<div class="masthead"><a href="https://healingfq.com/">命運編輯部</a><span>占星 × 財商思維</span></div>
+<main id="main">
+<header class="hero">
+<div class="hero-copy">
+<p class="eyebrow">2027 天賦與財富快測</p>
+<h1>你擅長的事，<br>可以怎麼變成收入？</h1>
+<p>你擅長教人、做作品，還是跟客人談合作？用出生資料看看你適合做哪些副業，以及 2027 年可以靠什麼本事多一份收入。</p>
+<a class="button" href="#birth-heading">開始快測</a>
+</div>
+<figure class="hero-portrait">
+  <div class="portrait-mat"><img src="assets/teacher.webp" width="800" height="1200" fetchpriority="high" alt="命運編輯部占星老師"></div>
+  <figcaption>命運編輯部｜占星解讀</figcaption>
+</figure>
+</header>
+<section class="panel birth-panel" aria-labelledby="birth-heading">
+<h2 id="birth-heading">輸入出生資料</h2>
+<form id="birth">
+<div class="fields">
+<label>出生日期<input id="birth-date" name="date" type="date" min="1900-01-01" required></label>
+<label>出生時間<input type="time" name="time" required></label>
+<label>出生城市<select name="city" required><option value="">請選擇</option></select></label>
+</div>
+<p class="hint">宮位會隨出生時間與地點改變。若不知道出生時間，可先看範例。</p>
+<div class="form-actions">
+  <button>看我的天賦 <span aria-hidden="true">→</span></button>
+  <button type="button" class="quiet" id="sample">先看範例</button>
+</div>
+<p id="error" role="alert"></p>
+</form>
+</section>
+<section id="result" class="panel" hidden aria-labelledby="result-title">
+<p id="result-type" class="eyebrow"></p>
+<h2 id="result-title" tabindex="-1">你的 2027 事業與轉職報告</h2>
+<section class="report-block money-answer" aria-labelledby="money-title">
+  <h3 id="money-title">你的賺錢天賦優勢</h3>
+  <div id="money-talent"></div>
+</section>
+<section class="report-block career-answer" aria-labelledby="work-title">
+  <h3 id="work-title">2027 年，你適合做什麼工作？</h3>
+  <div id="work"></div>
+</section>
+<div class="result-layout">
+  <figure class="wheel-card">
+    <div id="wheel"></div>
+    <figcaption id="wheel-caption"></figcaption>
+  </figure>
+</div>
+<section class="report-block career-summary" aria-labelledby="house-title">
+    <h3 id="house-title">事業總結</h3>
+  <div id="house-summary"></div>
+</section>
+<section class="report-block" aria-labelledby="wealth-title">
+  <h3 id="wealth-title">2027 財富重點</h3>
+  <div id="wealth"></div>
+</section>
+</section>
+<section id="delivery" class="panel" hidden>
+<h2>想了解更多？把完整版寄給你</h2>
+<p>留下 Email，老師把完整解讀和適合你的線上服務範例寄給你。</p>
+<form id="email-form">
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label class="check"><input name="permission" type="checkbox" required> 我同意使用出生日期和 Email 製作並寄送這次的解讀。</label>
+<button>把完整版寄給我</button>
+<p id="delivery-status" role="status"></p>
+</form>
+<details id="email-preview">
+  <summary>看看完整版的 Email 預覽</summary>
+  <div class="mail">
+    <p><strong>主旨</strong> <span id="mail-subject"></span></p>
+    <div id="mail-body"></div>
+  </div>
+</details>
+<div class="course-invitation">
+  <h3>12 月底｜線上占星說明會</h3>
+  <p>想知道自己適合怎麼創業？12 月底一起來線上說明會。老師會用星盤案例帶你看，怎麼從你會的事挑出一個可以在線上收費的方向。</p>
+  <a class="button" id="registration-link" href="https://www.skool.com/rewrite-your-destiny-7589/classroom">前往 Skool 教室</a>
+</div>
+</section>
+<footer>星盤可以幫你想工作方向。要投資前，先想清楚自己能承受多少損失。</footer>
+</main>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
