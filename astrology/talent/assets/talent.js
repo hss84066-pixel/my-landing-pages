@@ -100,13 +100,10 @@ function renderReport(placements, sample, chart, lead) {
   fillSection(document.querySelector('#money-talent'), moneyTalent);
   fillSection(document.querySelector('#wealth'), wealth);
   fillSection(document.querySelector('#house-summary'), houseEvidence);
-  const { subject, emailContent } = buildReportEmail({ work, moneyTalent, houseEvidence, wealth, emailExtra });
-  document.querySelector('#mail-subject').textContent = subject;
   const registrationLink = document.querySelector('#registration-link');
   registrationLink.href = skoolUrl;
   document.querySelector('#webinar-title').textContent = webinarInvitation.label;
   document.querySelector('#webinar-description').textContent = webinarInvitation.text;
-  fillSection(document.querySelector('#mail-body'), emailContent);
   currentReport = sample ? null : lead;
   delivery.hidden = false;
   emailForm.hidden = sample;
@@ -163,6 +160,7 @@ emailForm.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
 
 
 
