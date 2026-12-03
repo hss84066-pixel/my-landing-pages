@@ -14,15 +14,16 @@
 <script defer src="assets/charts.js"></script>
 <script defer src="assets/report-content.js"></script>
 <script defer src="assets/delivery-config.js"></script>
-<script defer src="assets/talent.js"></script>
+<script defer src="assets/share-card.js"></script>
+<script defer src="assets/talent.js?v=share-1"></script>
 <body>
 <div class="masthead"><a href="https://healingfq.com/">命運編輯部</a><span>占星 × 財商思維</span></div>
 <main id="main">
 <header class="hero">
 <div class="hero-copy">
 <p class="eyebrow">2027 天賦與財富快測</p>
-<h1>你擅長的事，<br>可以怎麼變成收入？</h1>
-<p>你擅長教人、做作品，還是跟客人談合作？用出生資料看看你適合做哪些副業，以及 2027 年可以靠什麼本事多一份收入。</p>
+<h1>一分鐘了解<br>2027 年的財富與天賦</h1>
+<p>如果你在想下一步要往哪裡走，可以先看看自己有哪些本事值得多用。這份快測會給你幾個能用在工作、副業或轉職的方向。</p>
 <a class="button" href="#birth-heading">開始快測</a>
 </div>
 <figure class="hero-portrait">
@@ -31,63 +32,63 @@
 </figure>
 </header>
 <section class="panel birth-panel" aria-labelledby="birth-heading">
-<h2 id="birth-heading">輸入出生資料</h2>
+<h2 id="birth-heading">看看你的天賦可以用在哪裡</h2>
 <form id="birth">
+<label>先留下收報告的 Email<input name="email" type="email" autocomplete="email" required></label>
 <div class="fields">
 <label>出生日期<input id="birth-date" name="date" type="date" min="1900-01-01" required></label>
 <label>出生時間<input type="time" name="time" required></label>
 <label>出生城市<select name="city" required><option value="">請選擇</option></select></label>
 </div>
-<p class="hint">宮位會隨出生時間與地點改變。若不知道出生時間，可先看範例。</p>
+<p class="hint">出生時間和地點會影響星盤結果。</p>
+<label class="check"><input name="permission" type="checkbox" required> 我同意使用出生資料和 Email 製作並寄送這次的解讀。</label>
 <div class="form-actions">
-  <button>看我的天賦 <span aria-hidden="true">→</span></button>
-  <button type="button" class="quiet" id="sample">先看範例</button>
+  <button type="submit">看結果並寄送完整版 <span aria-hidden="true">→</span></button>
 </div>
 <p id="error" role="alert"></p>
 </form>
 </section>
 <section id="result" class="panel" hidden aria-labelledby="result-title">
 <p id="result-type" class="eyebrow"></p>
-<h2 id="result-title" tabindex="-1">你的 2027 事業與轉職報告</h2>
+<h2 id="result-title" tabindex="-1">2027，你有哪些本事值得多用？</h2>
 <section class="report-block money-answer" aria-labelledby="money-title">
-  <h3 id="money-title">你的賺錢天賦優勢</h3>
+  <h3 id="money-title">你的本事，可以怎麼變成收入？</h3>
   <div id="money-talent"></div>
 </section>
 <section class="report-block career-answer" aria-labelledby="work-title">
-  <h3 id="work-title">2027 年，你適合做什麼工作？</h3>
+  <h3 id="work-title">如果想換工作，可以往這裡看</h3>
   <div id="work"></div>
 </section>
 <div class="result-layout">
   <figure class="wheel-card">
     <div id="wheel"></div>
     <figcaption id="wheel-caption"></figcaption>
+    <div class="share-card">
+      <h3>把你的天賦星盤卡貼到 Skool</h3>
+      <p>卡片只放星盤和天賦摘要。你可以貼到社群，問問大家有沒有看見你也常用的本事。</p>
+      <div class="form-actions">
+        <button type="button" id="copy-card">複製星盤卡</button>
+        <button type="button" class="quiet" id="save-card">下載圖片</button>
+        <a class="button quiet" href="https://www.skool.com/rewrite-your-destiny-7589">前往 Skool 社群</a>
+      </div>
+      <p id="share-status" role="status"></p>
+    </div>
   </figure>
 </div>
 <section class="report-block career-summary" aria-labelledby="house-title">
-    <h3 id="house-title">事業總結</h3>
+    <h3 id="house-title">先記下這幾個方向</h3>
   <div id="house-summary"></div>
 </section>
 <section class="report-block" aria-labelledby="wealth-title">
-  <h3 id="wealth-title">2027 財富重點</h3>
+  <h3 id="wealth-title">今年的收入，可以從哪裡多一條路？</h3>
   <div id="wealth"></div>
 </section>
 </section>
 <section id="delivery" class="panel" hidden>
-<h2>想了解更多？把完整版寄給你</h2>
-<p>留下 Email，老師把完整解讀寄給你。裡面也會給你一個適合你的轉職、斜槓或創業起步例子。</p>
-<form id="email-form">
-<label>Email<input name="email" type="email" autocomplete="email" required></label>
-<label class="check"><input name="permission" type="checkbox" required> 我同意使用出生日期和 Email 製作並寄送這次的解讀。</label>
-<button>把完整版寄給我</button>
+<h2>想知道怎麼把天賦用在工作和副業？</h2>
+<p>完整版會多給你一個和星盤相符的例子，幫你比較轉職、接小案或先保留正職嘗試。</p>
 <p id="delivery-status" role="status"></p>
-</form>
-<details id="email-preview">
-  <summary>看看會收到什麼信</summary>
-  <div class="mail">
-    <p><strong>主旨</strong> 你的 2027 天賦與財富報告已完成</p>
-    <p>我們已把你的賺錢天賦、適合的工作與斜槓方向、全年財富重點整理好。收到信後，點按鈕就能閱讀個人報告。</p><span class="button">開啟我的完整報告</span>
-  </div>
-</details>
+<button type="button" id="retry-mail" class="quiet" hidden>再試一次寄送</button>
 <div class="course-invitation">
   <h3 id="webinar-title"></h3>
   <p id="webinar-description"></p>
@@ -98,6 +99,7 @@
 </main>
 </body>
 </html>
+
 
 
 

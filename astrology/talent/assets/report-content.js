@@ -64,8 +64,8 @@ const courseCareer = {
   example: '拿一個你熟的題目，做一支三分鐘教學影片，加一頁課程大綱。讓人看到你怎麼把難題講懂，又怎麼把它變成好玩的練習。'
 };
 const webinarInvitation = {
-  label: '12 月底｜線上占星說明會',
-  text: '如果你正在想轉職、想多一份收入，或想做點自己的事，12 月底歡迎來聽。老師會用看得懂的星盤案例，帶你認識金星怎麼看賺錢天賦、星盤哪些地方能提供工作方向的線索。比如你擅長把事情講懂，就可以比較教學企劃、小班課和一對一陪練，看看哪種符合你的時間和經驗。你也可以帶著自己正在猶豫的方向來聽，想一想第一步能怎麼走。'
+  label: '如果你正在兩條路之間猶豫',
+  text: '看到適合你的方向，還是不知道該選哪個，這很正常。12 月底的線上占星說明會，老師會拿真實情境示範：同一項天賦，怎麼用來換工作、先接一個小案，或試做一個線上服務。你可以帶一個正在想的問題來聽，再決定哪一種值得先試。'
 };
 const jupiterThemes = [
   ['靠你的特色吸引客人。容易被記住的，是你講事情的方式和你的作品。', '把大家最常來找你做的事整理成固定服務，讓客人知道可以怎麼找你。'],
@@ -125,7 +125,7 @@ function reportSections(report, chart) {
     basis: '你的金星落在第 ' + venus.house + ' 宮。'
   }];
   const careerStory = hasCoursePair
-    ? '你適合做課程和教學。你能把事情講懂，也能讓人想跟著做。比如教占星時，可以先用一個生活故事請大家猜答案，再打開星盤講原因。這個本事在線上課、品牌教學影片或企業培訓都用得上。'
+    ? '如果你曾把一件難懂的事講到別人願意跟著做，這項本事值得多用。想轉職，可以看課程企劃或教學內容；想先試水溫，可以挑一個熟悉的題目，帶一次小班或拍一段短教學。'
     : primary.description + ' 這份本事可以用在' + career.jobs + '。' + career.example;
   const support = report.filter(entry => [2, 9, 10].includes(entry.house)).map(entry => ({
     2: '把拿手的事做成有價格的服務',
@@ -209,5 +209,6 @@ function buildReportEmail({ work, moneyTalent, houseEvidence, wealth, emailExtra
   emailContent.push(webinarInvitation, { label: '前往 Skool 教室', url: skoolUrl });
   return { subject, emailContent };
 }
+
 
 

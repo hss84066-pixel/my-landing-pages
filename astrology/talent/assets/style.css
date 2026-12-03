@@ -114,3 +114,11 @@ figcaption { padding: 0 8px 8px; text-align: center; }
 .private-report h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 #report-entries section { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 20px; }
 #report-entries h2 { font-size: clamp(1.12rem, 3vw, 1.5rem); }
+
+#birth > label:first-child { max-width: 32rem; margin-bottom: 14px; }
+.share-card { margin-top: 8px; padding: 16px; border-top: 1px solid var(--line); }
+.share-card h3 { margin-bottom: 6px; }
+.share-card p { margin: 0 0 10px; }
+.share-card .form-actions { gap: 8px; }
+.share-card .button.quiet { background: transparent; color: var(--accent); }
+#share-status:empty { display: none; }

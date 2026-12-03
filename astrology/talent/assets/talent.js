@@ -3,7 +3,7 @@ const deliveryEndpoint = window.TALENT_DELIVERY_URL || '';
 const birth = document.querySelector('#birth');
 const result = document.querySelector('#result');
 const delivery = document.querySelector('#delivery');
-const emailForm = document.querySelector('#email-form');
+const retryMail = document.querySelector('#retry-mail');
 const deliveryStatus = document.querySelector('#delivery-status');
 const cities = new Map();
 let currentReport = null;
@@ -67,113 +67,82 @@ function fillSection(container, entries) {
     container.append(row);
   }
 }
-// 教材圖上的宮頭與行星度分，供中文範例盤重繪。
-const sampleAsc = 145 + 54 / 60;
-const sampleHouses = {
-  asc: sampleAsc, cusps: Array.from({ length: 12 }, (_, i) => Blueprint.norm(sampleAsc + i * 30))
-};
-const samplePositions = Object.fromEntries(Object.entries({
-  sun: [187, 51], moon: [245, 4], mercury: [199, 36], venus: [216, 53],
-  mars: [99, 58], jupiter: [177, 55], saturn: [312, 1], uranus: [284, 4],
-  neptune: [286, 11], pluto: [231, 11], nnode: [265, 19]
-}).map(([key, [degrees, minutes]]) => [
-  key, { lon: degrees + minutes / 60, retro: key === 'saturn' }
-]));
-
-function showWheel(chart, report) {
-  const wheel = document.querySelector('#wheel');
-  const caption = document.querySelector('#wheel-caption');
-  const sample = {
-    houses: sampleHouses,
-    pos: samplePositions,
-    aspects: Blueprint.aspects(samplePositions, Object.keys(bodies))
-  };
-  wheel.innerHTML = BlueprintCharts.natal({ ...(chart || sample), activeHouses: report.map(entry => entry.house) });
-  caption.textContent = (chart ? '' : '教材範例｜') + '淺橄欖色標出有星的宮位：' + report.map(entry => entry.house).join('、') + ' 宮';
-}
-function renderReport(placements, sample, chart, lead) {
+function renderReport(placements, chart) {
   const report = getHouseReport(placements);
-  document.querySelector('#result-type').textContent = sample ? '報告範例' : '你的本命星盤';
-  const { work, moneyTalent, houseEvidence, wealth, emailExtra } = reportSections(report, chart || { houses: sampleHouses });
-  showWheel(chart, report);
+  document.querySelector('#result-type').textContent = '從你的星盤找方向';
+  const { work, moneyTalent, houseEvidence, wealth } = reportSections(report, chart);
+  const wheel = document.querySelector('#wheel');
+  wheel.innerHTML = BlueprintCharts.natal({ ...chart, activeHouses: report.map(entry => entry.house) });
+  document.querySelector('#wheel-caption').textContent =
+    '淺橄欖色是有星的地方：第 ' + report.map(entry => entry.house).join('、') + ' 宮';
+  setShareCard(wheel.querySelector('svg'), moneyTalent[0].label, work[0].text);
   fillSection(document.querySelector('#work'), work);
   fillSection(document.querySelector('#money-talent'), moneyTalent);
-  fillSection(document.querySelector('#wealth'), wealth);
-  fillSection(document.querySelector('#house-summary'), houseEvidence);
-  const registrationLink = document.querySelector('#registration-link');
-  registrationLink.href = skoolUrl;
+  fillSection(document.querySelector('#wealth'), wealth.map(entry => ({ ...entry, text: entry.text.split('\n\n')[0] })));
+  fillSection(document.querySelector('#house-summary'), houseEvidence.map(entry => ({ text: entry.text.split('\n\n')[0] })));
+  document.querySelector('#registration-link').href = skoolUrl;
   document.querySelector('#webinar-title').textContent = webinarInvitation.label;
   document.querySelector('#webinar-description').textContent = webinarInvitation.text;
-  currentReport = sample ? null : lead;
   delivery.hidden = false;
-  emailForm.hidden = sample;
-  deliveryStatus.textContent = deliveryEndpoint ? '' : '預覽版尚未開通寄送。';
-  emailForm.querySelector('button').disabled = !deliveryEndpoint;
   result.hidden = false;
   document.querySelector('#result-title').focus();
 }
 
-birth.addEventListener('submit', event => {
+birth.addEventListener('submit', async event => {
   event.preventDefault();
   const data = new FormData(birth);
+  const button = birth.querySelector('button[type=submit]');
   const error = document.querySelector('#error');
+  button.disabled = true;
   error.textContent = '';
   try {
     const birthDate = data.get('date');
     const city = data.get('city');
     const { placements, chart, birthUtc } = getPlacements(birthDate, data.get('time'), city);
-    renderReport(placements, false, chart, { birthDate, city, birthUtc });
+    currentReport = { birthDate, city, birthUtc, email: data.get('email').trim(), consent: true };
+    renderReport(placements, chart);
+    await sendLead();
   } catch (failure) {
     result.hidden = true;
     delivery.hidden = true;
     currentReport = null;
     error.textContent = failure.message === '這個時刻在當地時區無法對應，請核對出生時間。'
       ? failure.message : '暫時無法排出星盤，請重新檢查出生資料。';
-  }
-});
-
-document.querySelector('#sample').addEventListener('click', () => {
-  document.querySelector('#error').textContent = '';
-  renderReport({ 木星: 2, 太陽: 2, 水星: 2, 金星: 3, 冥王星: 3, 月亮: 4, 天王星: 5, 海王星: 5, 土星: 6, 火星: 11 }, true);
-});
-
-emailForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (!currentReport || !deliveryEndpoint) return;
-  const button = emailForm.querySelector('button');
-  button.disabled = true;
-  deliveryStatus.textContent = '正在寄送…';
-  try {
-    const response = await fetch(deliveryEndpoint, {
-      method: 'POST',
-      body: JSON.stringify({ email: emailForm.elements.email.value, consent: true, ...currentReport })
-    });
-    const receipt = await response.json();
-    if (!response.ok || !receipt.ok) throw new Error('收件失敗');
-    deliveryStatus.textContent = receipt.sent
-      ? '解讀已送出，請查看你的信箱。'
-      : '已收到你的資料。若未收到信，請稍後再試。';
-    emailForm.reset();
-  } catch {
-    deliveryStatus.textContent = '這次寄送沒有完成，請稍後重試。';
   } finally {
     button.disabled = false;
   }
 });
 
+async function sendLead() {
+  if (!currentReport) return;
+  retryMail.hidden = true;
+  deliveryStatus.textContent = '正在寄送完整版…';
+  try {
+    if (!deliveryEndpoint) throw new Error('delivery endpoint missing');
+    const response = await fetch(deliveryEndpoint, {
+      method: 'POST',
+      body: JSON.stringify(currentReport),
+      signal: AbortSignal.timeout(25000)
+    });
+    const receipt = await response.json();
+    if (receipt.reason === 'limit') {
+      deliveryStatus.textContent = '這個 Email 今天已收到多份報告。可以先查看信箱，明天再試。';
+      return;
+    }
+    if (!response.ok || !receipt.ok) throw new Error('submission failed');
+    if (receipt.sent) {
+      const prefix = receipt.alreadySent ? '這份報告稍早已寄到 ' : '報告已寄到 ';
+      deliveryStatus.textContent = prefix + currentReport.email + '。如果收件匣沒看到，也可以查看垃圾郵件。';
+    } else {
+      deliveryStatus.textContent = '出生資料和 Email 已收到，報告還沒寄出。請稍後再試。';
+      retryMail.hidden = false;
+    }
+  } catch {
+    deliveryStatus.textContent = '這次未能確認寄送成功。請確認 Email 是否正確，再試一次。';
+    retryMail.hidden = false;
+  }
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+retryMail.addEventListener('click', sendLead);
 
 
