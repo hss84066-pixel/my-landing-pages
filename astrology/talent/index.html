@@ -15,7 +15,7 @@
 <script defer src="assets/report-content.js"></script>
 <script defer src="assets/delivery-config.js"></script>
 <script defer src="assets/share-card.js?v=personal-2"></script>
-<script defer src="assets/talent.js?v=personal-2"></script>
+<script defer src="assets/talent.js?v=lead-name-1"></script>
 <body>
 <div class="masthead"><a href="https://healingfq.com/">命運編輯部</a><span>占星 × 財商思維</span></div>
 <main id="main">
@@ -34,14 +34,15 @@
 <section class="panel birth-panel" aria-labelledby="birth-heading">
 <h2 id="birth-heading">看看你的天賦可以用在哪裡</h2>
 <form id="birth">
-<label>先留下收報告的 Email<input name="email" type="email" autocomplete="email" required></label>
+<label>怎麼稱呼你？<input name="name" type="text" autocomplete="name" maxlength="40" required></label>
+<label>收報告的 Email<input name="email" type="email" autocomplete="email" required></label>
 <div class="fields">
 <label>出生日期<input id="birth-date" name="date" type="date" min="1900-01-01" required></label>
 <label>出生時間<input type="time" name="time" required></label>
 <label>出生城市<select name="city" required><option value="">請選擇</option></select></label>
 </div>
 <p class="hint">出生時間和地點會影響星盤結果。</p>
-<label class="check"><input name="permission" type="checkbox" required> 我同意使用出生資料和 Email 製作並寄送這次的解讀。</label>
+<label class="check"><input name="permission" type="checkbox" required> 我同意使用姓名、出生資料和 Email 製作並寄送這次的解讀。</label>
 <div class="form-actions">
   <button type="submit">看結果並寄送完整版 <span aria-hidden="true">→</span></button>
 </div>
@@ -99,6 +100,7 @@
 </main>
 </body>
 </html>
+
 
 
 

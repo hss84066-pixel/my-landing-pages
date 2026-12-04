@@ -124,3 +124,5 @@ figcaption { padding: 0 8px 8px; text-align: center; }
 #share-status:empty { display: none; }
 
 #retry-mail[hidden] { display: none; }
+
+#birth > label:has(input[name="email"]) { max-width: 32rem; margin-bottom: 14px; }

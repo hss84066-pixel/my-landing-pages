@@ -95,11 +95,18 @@ birth.addEventListener('submit', async event => {
   const error = document.querySelector('#error');
   button.disabled = true;
   error.textContent = '';
+  const name = data.get('name').trim();
+  if (!name) {
+    error.textContent = '請填寫你的名字或暱稱。';
+    button.disabled = false;
+    birth.elements.name.focus();
+    return;
+  }
   try {
     const birthDate = data.get('date');
     const city = data.get('city');
     const { placements, chart, birthUtc } = getPlacements(birthDate, data.get('time'), city);
-    currentReport = { birthDate, city, birthUtc, email: data.get('email').trim(), consent: true };
+    currentReport = { name, birthDate, city, birthUtc, email: data.get('email').trim(), consent: true };
     renderReport(placements, chart);
     await sendLead();
   } catch (failure) {
@@ -144,6 +151,7 @@ async function sendLead() {
 }
 
 retryMail.addEventListener('click', sendLead);
+
 
 
 
