@@ -126,3 +126,6 @@ figcaption { padding: 0 8px 8px; text-align: center; }
 #retry-mail[hidden] { display: none; }
 
 #birth > label:has(input[name="email"]) { max-width: 32rem; margin-bottom: 14px; }
+
+.lead-questions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 12px; margin-top: 14px; }
+@media (max-width: 680px) { .lead-questions { grid-template-columns: 1fr; } }

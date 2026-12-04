@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=lead-questions-1">
 <script defer src="vendor/astronomy.browser.min.js"></script>
 <script defer src="assets/astro.js"></script>
 <script defer src="assets/cities.js"></script>
@@ -15,7 +15,7 @@
 <script defer src="assets/report-content.js"></script>
 <script defer src="assets/delivery-config.js"></script>
 <script defer src="assets/share-card.js?v=personal-2"></script>
-<script defer src="assets/talent.js?v=lead-name-1"></script>
+<script defer src="assets/talent.js?v=lead-questions-1"></script>
 <body>
 <div class="masthead"><a href="https://healingfq.com/">命運編輯部</a><span>占星 × 財商思維</span></div>
 <main id="main">
@@ -40,6 +40,29 @@
 <label>出生日期<input id="birth-date" name="date" type="date" min="1900-01-01" required></label>
 <label>出生時間<input type="time" name="time" required></label>
 <label>出生城市<select name="city" required><option value="">請選擇</option></select></label>
+</div>
+<div class="lead-questions">
+  <label>你從哪裡看到這個測驗？
+    <select name="source" required>
+      <option value="">請選一個</option>
+      <option>IG Reels</option>
+      <option>Threads</option>
+      <option>限時動態</option>
+      <option>朋友轉介</option>
+      <option value="客人">我是客人</option>
+      <option value="學生">我是學生</option>
+    </select>
+  </label>
+  <label>關於自己的財運和天賦，你現在最想弄清楚哪一件事？
+    <select name="interest" required>
+      <option value="">挑一個你現在最在意的</option>
+      <option>我有哪些本事，可以拿來多賺一份收入？</option>
+      <option>2027 年，我的賺錢機會可能在哪裡？</option>
+      <option>如果要換工作，我適合往哪個方向找？</option>
+      <option>想試副業，我可以從哪個小方向開始？</option>
+      <option>想做自己的事，我適合提供什麼產品或服務？</option>
+    </select>
+  </label>
 </div>
 <p class="hint">出生時間和地點會影響星盤結果。</p>
 <label class="check"><input name="permission" type="checkbox" required> 我同意使用姓名、出生資料和 Email 製作並寄送這次的解讀。</label>
@@ -100,6 +123,8 @@
 </main>
 </body>
 </html>
+
+
 
 
 

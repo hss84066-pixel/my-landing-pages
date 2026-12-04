@@ -106,7 +106,10 @@ birth.addEventListener('submit', async event => {
     const birthDate = data.get('date');
     const city = data.get('city');
     const { placements, chart, birthUtc } = getPlacements(birthDate, data.get('time'), city);
-    currentReport = { name, birthDate, city, birthUtc, email: data.get('email').trim(), consent: true };
+    currentReport = {
+      name, birthDate, city, birthUtc, email: data.get('email').trim(), consent: true,
+      source: data.get('source'), interest: data.get('interest')
+    };
     renderReport(placements, chart);
     await sendLead();
   } catch (failure) {
@@ -151,6 +154,7 @@ async function sendLead() {
 }
 
 retryMail.addEventListener('click', sendLead);
+
 
 
 
