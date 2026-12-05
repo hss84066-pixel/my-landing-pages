@@ -80,9 +80,7 @@ function renderReport(placements, chart) {
   fillSection(document.querySelector('#money-talent'), moneyTalent);
   fillSection(document.querySelector('#wealth'), wealth.map(entry => ({ ...entry, text: entry.text.split('\n\n')[0] })));
   fillSection(document.querySelector('#house-summary'), houseEvidence.map(entry => ({ text: entry.text.split('\n\n')[0] })));
-  document.querySelector('#registration-link').href = skoolUrl;
-  document.querySelector('#webinar-title').textContent = webinarInvitation.label;
-  document.querySelector('#webinar-description').textContent = webinarInvitation.text;
+  renderWorkshopInvitation(document.querySelector('#workshop-invitation'));
   delivery.hidden = false;
   result.hidden = false;
   document.querySelector('#result-title').focus();
@@ -154,6 +152,7 @@ async function sendLead() {
 }
 
 retryMail.addEventListener('click', sendLead);
+
 
 
 

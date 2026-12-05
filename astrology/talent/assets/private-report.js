@@ -38,13 +38,7 @@ function highlightReportText(paragraph, content, label, index) {
 function appendReportEntry(chapter, { label, text, basis, url }) {
   const section = document.createElement('section');
   section.className = 'report-entry';
-  if (url === 'https://www.skool.com/rewrite-your-destiny-7589/classroom') {
-    const link = document.createElement('a');
-    link.className = 'button';
-    link.href = url;
-    link.textContent = label;
-    section.append(link);
-  } else {
+  if (!url) {
     const heading = document.createElement('h3');
     heading.textContent = label.replace(/^(你的賺錢天賦優勢|完整版加頁)｜/, '');
     section.append(heading);
@@ -173,6 +167,8 @@ function chapterFor(entry) {
 }
 
 function renderPersonalReport(entries) {
+  entries = entries.filter(entry => !entry.url &&
+    !/^(如果你正在兩條路之間猶豫|12 月底｜線上占星說明會|知道自己的天賦了，下一步要怎麼走？)$/.test(entry.label));
   const root = document.querySelector('#report-entries');
   const nav = document.querySelector('#report-nav');
   const others = entries.filter(entry => !chapterFor(entry) && !/^你好，這是/.test(entry.label || ''));
@@ -206,6 +202,9 @@ function renderPersonalReport(entries) {
     for (const entry of items) appendReportEntry(section, entry);
     root.append(section);
   }
+  const invitation = document.createElement('section');
+  renderWorkshopInvitation(invitation);
+  root.append(invitation);
   nav.hidden = !nav.children.length;
 
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -253,6 +252,7 @@ async function openPersonalReport() {
 }
 
 openPersonalReport();
+
 
 
 

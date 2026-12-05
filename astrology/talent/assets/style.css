@@ -129,3 +129,12 @@ figcaption { padding: 0 8px 8px; text-align: center; }
 
 .lead-questions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 12px; margin-top: 14px; }
 @media (max-width: 680px) { .lead-questions { grid-template-columns: 1fr; } }
+
+.workshop-invitation { margin-top: 24px; padding: clamp(16px, 3vw, 26px); background: #f7efe2; border: 1px solid var(--line); border-top: 2px solid var(--accent); }
+.workshop-invitation > p { max-width: 42em; }
+.workshop-invitation ul { padding-inline-start: 1.3em; }
+.workshop-strip { margin-top: 18px; display: grid; grid-template-columns: 1fr minmax(140px, .72fr); align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.workshop-strip p { margin: 0; line-height: 1.45; font-weight: 700; }
+.workshop-strip time { color: var(--accent-deep); }
+.workshop-register { min-height: 54px; background: #7e2d22; border: 1px solid #7e2d22; box-shadow: inset 0 0 0 3px #7e2d22, inset 0 0 0 4px #d9ad74; font-family: var(--serif); font-size: 1.12rem; }
+@media (max-width: 480px) { .workshop-strip { grid-template-columns: 1fr; } }

@@ -1,4 +1,4 @@
-const skoolUrl = 'https://www.skool.com/rewrite-your-destiny-7589/classroom';
+const workshopUrl = 'https://gina-astrology-live-1226.yyg000flow.chatgpt.site/#signup';
 const talents = [
   ['讓人記住你的特色', '你有自己的說話方式和看法。大家容易記住你怎麼講、怎麼做。'],
   ['靠一項本事賺錢', '你對錢和時間很敏感。把一項實用的技能練熟，就多一個加薪或接案的理由。'],
@@ -63,10 +63,42 @@ const courseCareer = {
   transfer: '先找教育科技、知識型品牌或企業培訓團隊。想當講師，可以先從助教或課程企劃進去，再逐步接教學。',
   example: '拿一個你熟的題目，做一支三分鐘教學影片，加一頁課程大綱。讓人看到你怎麼把難題講懂，又怎麼把它變成好玩的練習。'
 };
-const webinarInvitation = {
-  label: '如果你正在兩條路之間猶豫',
-  text: '看到適合你的方向，還是不知道該選哪個，這很正常。12 月底的線上占星說明會，老師會拿真實情境示範：同一項天賦，怎麼用來換工作、先接一個小案，或試做一個線上服務。你可以帶一個正在想的問題來聽，再決定哪一種值得先試。'
+const workshopInvitation = {
+  label: '知道自己的天賦了，下一步要怎麼走？',
+  text: '如果報告裡有好幾個方向，你可能還是會想：我到底該先試哪一個？12/26 線上工作坊，Gina 老師會用星盤案例示範，怎麼把你已經會的事，對照到轉職、斜槓或接案的選擇。',
+  outcomes: [
+    '從星盤和過去的經驗，找出一項值得多用的本事。',
+    '比較這項本事用在換工作、試副業或做線上服務，差在哪裡。',
+    '挑一個符合你現在的時間和經驗、能先試一次的做法。'
+  ]
 };
+
+function renderWorkshopInvitation(container) {
+  const title = document.createElement('h2');
+  title.textContent = workshopInvitation.label;
+  const intro = document.createElement('p');
+  intro.textContent = workshopInvitation.text;
+  const list = document.createElement('ul');
+  for (const answer of workshopInvitation.outcomes) {
+    const item = document.createElement('li');
+    item.textContent = answer;
+    list.append(item);
+  }
+  const strip = document.createElement('div');
+  strip.className = 'workshop-strip';
+  const info = document.createElement('p');
+  const date = document.createElement('time');
+  date.dateTime = '2026-12-26';
+  date.textContent = '12/26（六）';
+  info.append(date, document.createElement('br'), 'Gina 老師｜線上占星工作坊');
+  const button = document.createElement('a');
+  button.className = 'button workshop-register';
+  button.href = workshopUrl;
+  button.textContent = '點我報名';
+  strip.append(info, button);
+  container.classList.add('workshop-invitation');
+  container.replaceChildren(title, intro, list, strip);
+}
 const jupiterThemes = [
   ['靠你的特色吸引客人。容易被記住的，是你講事情的方式和你的作品。', '把大家最常來找你做的事整理成固定服務，讓客人知道可以怎麼找你。'],
   ['錢的重點在你已經做得好的技能。客人越看得懂你能幫什麼，越容易開口談價錢。', '比較每種工作花多少時間、最後剩多少錢。收入可以從比較划算的服務長出來。'],
@@ -206,9 +238,10 @@ function buildReportEmail({ work, moneyTalent, houseEvidence, wealth, emailExtra
     emailExtra,
     { label: '怎麼判斷這個方向適不適合你？', text: '從報告挑一個你有興趣的方向，對照一件你做過、也有人說做得好的事。再找一個小機會試試看，例如帶一次活動、做一份作品，或跟做這行的人聊聊。試完記下三件事：你做得順不順、對方有沒有用到、你願不願意再做一次。這些回饋能幫你決定要繼續試，還是換個方向。' }
   ];
-  emailContent.push(webinarInvitation, { label: '前往 Skool 教室', url: skoolUrl });
+  emailContent.push({ label: workshopInvitation.label, text: workshopInvitation.text }, { label: '點我報名', url: workshopUrl });
   return { subject, emailContent };
 }
+
 
 
 
