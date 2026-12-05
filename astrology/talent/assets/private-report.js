@@ -168,7 +168,7 @@ function chapterFor(entry) {
 
 function renderPersonalReport(entries) {
   entries = entries.filter(entry => !entry.url &&
-    !/^(如果你正在兩條路之間猶豫|12 月底｜線上占星說明會|知道自己的天賦了，下一步要怎麼走？)$/.test(entry.label));
+    !/^(如果你正在兩條路之間猶豫|12 月底｜線上占星說明會|知道自己的天賦了，下一步要怎麼走？|想做斜槓，卻不知道選什麼？想做命理，又不知道怎麼開始？)$/.test(entry.label));
   const root = document.querySelector('#report-entries');
   const nav = document.querySelector('#report-nav');
   const others = entries.filter(entry => !chapterFor(entry) && !/^你好，這是/.test(entry.label || ''));
@@ -252,6 +252,7 @@ async function openPersonalReport() {
 }
 
 openPersonalReport();
+
 
 
 

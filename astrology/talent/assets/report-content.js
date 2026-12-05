@@ -64,24 +64,24 @@ const courseCareer = {
   example: '拿一個你熟的題目，做一支三分鐘教學影片，加一頁課程大綱。讓人看到你怎麼把難題講懂，又怎麼把它變成好玩的練習。'
 };
 const workshopInvitation = {
-  label: '知道自己的天賦了，下一步要怎麼走？',
-  text: '如果報告裡有好幾個方向，你可能還是會想：我到底該先試哪一個？12/26 線上工作坊，Gina 老師會用星盤案例示範，怎麼把你已經會的事，對照到轉職、斜槓或接案的選擇。',
+  label: '想做斜槓，卻不知道選什麼？想做命理，又不知道怎麼開始？',
+  text: '上面的報告已經告訴你有哪些天賦。接下來，你可能想知道的是：這些本事，哪一項能變成我願意做、也有人需要的工作？12/26，Gina 老師會在這場線上占星工作坊，用星盤案例帶你把這個問題想清楚。',
   outcomes: [
-    '從星盤和過去的經驗，找出一項值得多用的本事。',
-    '比較這項本事用在換工作、試副業或做線上服務，差在哪裡。',
-    '挑一個符合你現在的時間和經驗、能先試一次的做法。'
+    ['想做斜槓，還沒選好方向', '看懂同一項天賦怎麼用在教學、接案或做內容，再用你目前的時間和經驗，挑一個能先試的方向。'],
+    ['想做命理，還不知道怎麼入門', '看 Gina 老師示範一次解盤，了解初學可以先練什麼，以及怎麼把看懂星盤，變成能幫別人釐清一個問題的能力。']
   ]
 };
-
 function renderWorkshopInvitation(container) {
   const title = document.createElement('h2');
   title.textContent = workshopInvitation.label;
   const intro = document.createElement('p');
   intro.textContent = workshopInvitation.text;
   const list = document.createElement('ul');
-  for (const answer of workshopInvitation.outcomes) {
+  for (const [heading, answer] of workshopInvitation.outcomes) {
     const item = document.createElement('li');
-    item.textContent = answer;
+    const emphasis = document.createElement('strong');
+    emphasis.textContent = heading;
+    item.append(emphasis, document.createElement('br'), answer);
     list.append(item);
   }
   const strip = document.createElement('div');
@@ -241,6 +241,7 @@ function buildReportEmail({ work, moneyTalent, houseEvidence, wealth, emailExtra
   emailContent.push({ label: workshopInvitation.label, text: workshopInvitation.text }, { label: '點我報名', url: workshopUrl });
   return { subject, emailContent };
 }
+
 
 
 
